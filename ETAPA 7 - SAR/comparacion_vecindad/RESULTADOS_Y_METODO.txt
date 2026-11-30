@@ -1,0 +1,136 @@
+COMPARACION SAR: QUEEN Y KNN
+Fecha: 30 de noviembre de 2026
+
+1. Alcance
+
+Se ejecutaron 21 ajustes SAR: siete por ciudad. Se mantuvieron IND_MULTIDIM,
+las nueve variables explicativas y la constante del modelo original.
+Los predictores conservaron sus unidades originales. No se modificaron
+SAR.ipynb, los indicadores, los clusters ni los archivos de entrada.
+
+Se distinguieron dos muestras:
+- Comun Queen: exactamente las manzanas utilizadas por el SAR original.
+  Se compararon Queen, KNN-4, KNN-8 y KNN-12. Aqui si es pertinente comparar
+  AIC entre matrices, dentro de una misma ciudad.
+- Completa: todas las manzanas con datos completos disponibles para SAR.
+  Se compararon KNN-4, KNN-8 y KNN-12. Su AIC no se compara directamente
+  con el de Queen sobre la muestra reducida.
+
+2. Configuracion
+
+KNN se construyo a partir de centroides de poligonos proyectados en
+EPSG:32618 (UTM 18N), usando distancia euclidiana en metros. Cada observacion
+tuvo exactamente k vecinos, sin contarse a si misma. No se impuso
+reciprocidad: la matriz KNN es dirigida y se normalizo por filas (r).
+Los valores 4, 8 y 12 son escenarios de sensibilidad, no optimos universales.
+
+Moran se calculo sobre los residuos OLS y los residuos estructurales SAR,
+con 999 permutaciones y semilla 42. Se guardo p_sim, como en el cuaderno
+original. Estos contrastes son exploratorios y no tienen correccion por
+comparaciones multiples. El p-value original puede diferir porque aquel
+cuaderno no fijo una semilla para las permutaciones de Moran.
+
+La estimacion conservo la maxima verosimilitud del SAR. Para evitar la
+inversion extensa de matrices en Cali, se reutilizo la funcion de
+verosimilitud concentrada de spreg con factorizacion LU y tolerancia 1e-7.
+No se calculo la matriz completa de covarianza: no se ofrecen errores
+estandar ni pruebas Wald de los coeficientes. Se incluyo el contraste
+de razon de verosimilitudes de rho=0, con un grado de libertad y bajo los
+supuestos del modelo. No es una prueba de causalidad.
+
+La implementacion se verifico frente a ML_Lag en los 12 escenarios de
+muestra comun, ademas de una prueba sintetica con los metodos full y LU.
+Se reprodujeron los resultados historicos Queen de las tres ciudades.
+Las diferencias y comprobaciones estan en validacion_numerica.csv y
+auditoria.json. El tiempo registrado excluye la construccion de pesos,
+los diagnosticos, la comprobacion contra ML_Lag y el calculo de covarianza.
+No es comparable directamente con los tiempos antiguos de SAR.ipynb.
+
+3. Contraste sobre las mismas manzanas
+
+Se muestra el KNN con menor AIC entre 4, 8 y 12 en cada ciudad.
+Delta AIC = AIC KNN - AIC Queen; negativo favorece KNN.
+
+Ciudad   N comun   KNN    Pseudo R2 Queen   Pseudo R2 KNN   Delta AIC
+Armenia      661    12          0.928808         0.929216      -3.822
+Pereira      376     4          0.915584         0.915640      -0.285
+Cali         389     4          0.930239         0.931025      -4.430
+
+Los cambios en pseudo R2 fueron pequenos. En Pereira, la diferencia de
+AIC entre Queen y KNN-4 fue practicamente nula. No todas las opciones KNN
+mejoraron el AIC: KNN-8 y KNN-12 en Pereira y KNN-12 en Cali lo aumentaron.
+Una menor autocorrelacion medida con una W distinta no constituye por si
+sola una comparacion uniforme: cambia tambien la definicion de vecindad.
+
+4. Cobertura y resultados con todas las manzanas completas
+
+Todos los KNN conservaron el 100% de las observaciones con datos completos.
+Los siguientes son los casos con menor AIC entre los KNN probados en cada
+ciudad, utilizando la muestra completa:
+
+Ciudad   N Queen   N completa   KNN   Pseudo R2 SAR     Rho     Moran u    p_sim
+Armenia      661        3172      8       0.854042    0.119955   0.149156   0.001
+Pereira      376        3952      4       0.883979    0.057906   0.116093   0.001
+Cali         389       13464      8       0.904730    0.256363   0.153098   0.001
+
+Armenia: KNN-8 y KNN-12 quedaron casi empatados por AIC (diferencia 0.144).
+Pereira: KNN-4 tuvo menor AIC, pero la matriz presento 39 componentes
+debilmente conectados. No tener islas no implica una unica red conectada.
+Cali: KNN-8 tuvo menor AIC; KNN-4 tuvo un pseudo R2 ligeramente mayor.
+Por tanto, la eleccion cambia segun el criterio; no hay un ganador absoluto.
+
+El pseudo R2 en muestra completa fue menor que el de Queen reducido.
+Eso no demuestra que KNN empeorara el modelo: cambiaron tanto la matriz
+como las observaciones. El contraste controlado es el del apartado 3.
+
+En las nueve pruebas KNN de muestra completa persistio autocorrelacion
+positiva en los residuos SAR (p_sim=0.001). El componente espacial redujo
+Moran respecto a OLS con la misma matriz, pero no elimino todo el patron.
+
+5. Limites y comprobaciones adicionales
+
+- Pseudo R2 SAR es la correlacion al cuadrado entre y y el ajuste estructural;
+  no es porcentaje de aciertos ni validacion predictiva independiente.
+- Se guardo tambien el ajuste de forma reducida (sin usar Wy observado
+  directamente en la prediccion). Todo el ejercicio sigue siendo dentro
+  de muestra, no una validacion espacial fuera de muestra.
+- Algunas explicativas participaron en la construccion del indice.
+  Esta dependencia sigue presente con KNN.
+- Los vecinos mas lejanos pueden estar a varios kilometros. Se guardaron
+  mediana, percentil 95 y maximo de distancias para evaluar este compromiso.
+- Se detectaron 10 geometrias invalidas en Armenia, 9 en Pereira y 15 en
+  Cali dentro de los datos completos. Se conservaron sin repararlas para
+  no cambiar la entrada respecto a Queen; los centroides fueron finitos.
+  Los identificadores y motivos estan en geometrias_invalidas_sin_reparar.csv.
+  Una revision topologica queda como verificacion adicional, no como
+  correccion realizada en esta prueba.
+- Los archivos restaurados en el proyecto original coinciden exactamente
+  (SHA256) con los leidos desde la copia. La verificacion quedo en auditoria.json.
+
+6. Conclusion
+
+KNN resolvio la exclusion de observaciones por falta de contacto geometrico
+y permitio evaluar todos los registros completos. En una muestra identica,
+las mejoras de ajuste respecto a Queen fueron limitadas y dependieron de k.
+Persistio dependencia espacial residual al ampliar la muestra. La prueba
+respalda evaluar una vecindad basada en distancia, pero no afirmar que el
+modelo SAR quedo completamente validado ni que KNN sea siempre superior.
+
+7. Archivos y ejecucion
+
+comparar_queen_knn.py: script reproducible, con --self-test.
+outputs/ejecucion_20261130_150032/resultados.csv: los 21 escenarios.
+comparacion_comun_queen.csv: comparacion controlada.
+comparacion_completa.csv: resultados con cobertura completa.
+resumen_por_ciudad.csv: sintesis de las dos comparaciones.
+coeficientes.csv: coeficientes, sin afirmar significancia individual.
+validacion_numerica.csv y auditoria.json: comprobaciones.
+Cada carpeta de ciudad contiene predicciones, IDs de muestra y matrices W.
+
+Desde la carpeta de este script, con el entorno del proyecto activo:
+python comparar_queen_knn.py
+python comparar_queen_knn.py --self-test
+
+El script encuentra los CSV en ETAPA 4 - CLUSTERING/outputs del proyecto.
+Se puede indicar otra ubicacion con --input-dir. Cada ejecucion crea una
+carpeta nueva y no reemplaza resultados anteriores.

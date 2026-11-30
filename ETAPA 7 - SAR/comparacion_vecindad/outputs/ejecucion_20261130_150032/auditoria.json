@@ -1,0 +1,26 @@
+{
+  "escenarios": 21,
+  "verificaciones_spreg": 12,
+  "archivos_originales": [
+    {
+      "ciudad": "armenia",
+      "archivo": "C:\\Users\\Usuario\\Documents\\PROYECTO DE GRADO\\ETAPA 4 - CLUSTERING\\outputs\\armenia_clusters_final_extra.csv",
+      "sha256": "b026bb8a791921f458365a786e8d1fe36ffa98b2f0ea6ce51d8f73148c4ac724",
+      "identico_a_entrada_usada": true
+    },
+    {
+      "ciudad": "pereira",
+      "archivo": "C:\\Users\\Usuario\\Documents\\PROYECTO DE GRADO\\ETAPA 4 - CLUSTERING\\outputs\\pereira_clusters_final_extra.csv",
+      "sha256": "5009d3e54daac6ed5a3d2b4e42a5562967f216aade417a498ff65db9be2c2264",
+      "identico_a_entrada_usada": true
+    },
+    {
+      "ciudad": "cali",
+      "archivo": "C:\\Users\\Usuario\\Documents\\PROYECTO DE GRADO\\ETAPA 4 - CLUSTERING\\outputs\\cali_clusters_final_extra.csv",
+      "sha256": "d9d643ab3505d49f7f849d8cfa59a2f592e901916567ea1f0e699c8d62728d69",
+      "identico_a_entrada_usada": true
+    }
+  ],
+  "max_error_reconstruccion_residuos": 3.162747841400915e-14,
+  "estado": "ok"
+}

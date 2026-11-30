@@ -1,0 +1,66 @@
+{
+  "fecha": "ejecucion_20261130_150032",
+  "y": "IND_MULTIDIM",
+  "x": [
+    "estrato_promedio",
+    "personas_por_dormitorio",
+    "pct_alfabeta",
+    "pct_asistencia",
+    "pct_trabaja",
+    "pct_con_acueducto",
+    "pct_con_alcantarillado",
+    "pct_con_gas",
+    "pct_con_internet"
+  ],
+  "k_knn": [
+    4,
+    8,
+    12
+  ],
+  "semilla_moran": 42,
+  "permutaciones_moran": 999,
+  "epsilon": 1e-07,
+  "estandarizacion_x": false,
+  "normalizacion_w": "r",
+  "knn": "dirigido, sin simetrizacion, centroides UTM",
+  "motor": "log-verosimilitud concentrada spreg con LU; sin matriz de covarianza",
+  "python": "3.14.3",
+  "numpy": "2.4.2",
+  "pandas": "3.0.0",
+  "scipy": "1.17.1",
+  "spreg": "1.9.0",
+  "libpysal": "4.14.1",
+  "esda": "2.8.2",
+  "entradas": [
+    {
+      "ciudad": "armenia",
+      "archivo": "C:\\Users\\Usuario\\Documents\\PROYECTO DE GRADO - copia\\ETAPA 4 - CLUSTERING\\outputs\\armenia_clusters_final_extra.csv",
+      "sha256": "b026bb8a791921f458365a786e8d1fe36ffa98b2f0ea6ce51d8f73148c4ac724",
+      "n_original": 3190,
+      "n_completos": 3172,
+      "n_comunes": 661,
+      "geometrias_invalidas_originales": 10,
+      "reparacion_geometria": false
+    },
+    {
+      "ciudad": "pereira",
+      "archivo": "C:\\Users\\Usuario\\Documents\\PROYECTO DE GRADO - copia\\ETAPA 4 - CLUSTERING\\outputs\\pereira_clusters_final_extra.csv",
+      "sha256": "5009d3e54daac6ed5a3d2b4e42a5562967f216aade417a498ff65db9be2c2264",
+      "n_original": 3988,
+      "n_completos": 3952,
+      "n_comunes": 376,
+      "geometrias_invalidas_originales": 9,
+      "reparacion_geometria": false
+    },
+    {
+      "ciudad": "cali",
+      "archivo": "C:\\Users\\Usuario\\Documents\\PROYECTO DE GRADO - copia\\ETAPA 4 - CLUSTERING\\outputs\\cali_clusters_final_extra.csv",
+      "sha256": "d9d643ab3505d49f7f849d8cfa59a2f592e901916567ea1f0e699c8d62728d69",
+      "n_original": 13617,
+      "n_completos": 13464,
+      "n_comunes": 389,
+      "geometrias_invalidas_originales": 15,
+      "reparacion_geometria": false
+    }
+  ]
+}
