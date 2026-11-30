@@ -1,0 +1,2 @@
+﻿ciudad,algoritmo,escenario,k,inercia,n_iter,n_total,n_asignadas,n_ruido,cobertura_pct,n_clusters,n_silhouette,silhouette,calinski_harabasz,davies_bouldin,estado_metricas,tiempo_ajuste_s,tiempo_preparacion_s,ari_vs_kmeans3_sin_ruido,tiempo_metricas_s
+cali,kmeans,kmeans_k3,3,33028.287358128815,13,13617,13617,0,100.0,3,2000,0.3952867087061408,7225.055773733167,0.8988252602509714,ok,0.1814784999999972,0.03810339999998291,1.0,0.10407889999999043

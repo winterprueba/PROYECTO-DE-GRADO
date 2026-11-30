@@ -1,0 +1,41 @@
+{
+  "input_dir": null,
+  "output_dir": "C:\\Users\\Usuario\\Documents\\PROYECTO DE GRADO\\ETAPA 4 - CLUSTERING\\comparacion_algoritmos\\outputs",
+  "ciudades": [
+    "armenia",
+    "pereira",
+    "cali"
+  ],
+  "algoritmos": [
+    "dbscan",
+    "jerarquico"
+  ],
+  "k": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "min_samples": [
+    5,
+    10,
+    20
+  ],
+  "eps": null,
+  "eps_quantiles": [
+    0.5,
+    0.75,
+    0.9
+  ],
+  "silhouette_n": 2000,
+  "seed": 42,
+  "python": "3.14.3",
+  "sklearn": "1.8.0",
+  "numpy": "2.4.2",
+  "pandas": "3.0.0",
+  "scipy": "1.17.1"
+}

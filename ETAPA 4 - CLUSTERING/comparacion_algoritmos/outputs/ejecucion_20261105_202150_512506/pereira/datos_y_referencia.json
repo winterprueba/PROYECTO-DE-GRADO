@@ -1,0 +1,19 @@
+{
+  "entrada": "C:\\Users\\Usuario\\Documents\\PROYECTO DE GRADO\\ETAPA 3 - CREACI\u00d3N DE INDICADORES\\outputs\\indices_manzana_pereira.csv",
+  "sha256": "b8935a77f686987e93a692d25fdca89b588440a93065a0bc8066ca66ceb45667",
+  "n": 3988,
+  "features": [
+    "IND_SERVICIOS",
+    "IND_EDUCACION",
+    "IND_LABORAL",
+    "IND_POBREZA_HAB",
+    "IND_MULTIDIM"
+  ],
+  "seed": 42,
+  "comparacion_kmeans_historico": {
+    "n_coincidentes": 3988,
+    "ari_historico": 1.0
+  },
+  "silhouette": "Muestra fija por ciudad; DBSCAN excluye ruido de esa misma muestra.",
+  "tiempos": "Una corrida, un hilo. Ward reutiliza arbol: no sumar tiempos de filas Ward."
+}
